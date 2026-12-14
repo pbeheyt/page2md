@@ -1,6 +1,6 @@
 {
   "name": "page2md",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,8 +11,6 @@
     "build:firefox": "wxt build -b firefox",
     "zip": "wxt zip",
     "zip:firefox": "wxt zip -b firefox",
-    "install:local": "bash scripts/install-local.sh",
-    "sign:firefox": "bash scripts/sign-firefox.sh",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "npm run typecheck && npm test && npm run build && npm run build:firefox"

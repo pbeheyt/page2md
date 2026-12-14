@@ -34,12 +34,22 @@ npm run build          # Build production Chrome MV3 -> .output/chrome-mv3
 npm run build:firefox  # Build production Firefox MV2 -> .output/firefox-mv2
 npm run zip            # Archive Chrome
 npm run zip:firefox    # Archive Firefox
-npm run install:local  # Build Chrome + Firefox + copie dans ~/.local/share/browser-extensions/page2md
-npm run sign:firefox   # Signature AMO unlisted via web-ext (lit AMO_JWT_ISSUER / AMO_JWT_SECRET dans .env)
 ```
 
-## Installation locale
+## Installation
 
-1. Lancer `npm run install:local` (ou `npm run build` / `npm run build:firefox`).
-2. **Chrome / Chromium** : ouvrir `chrome://extensions`, activer le *Mode développeur*, puis *Charger l’extension non empaquetée* sur `~/.local/share/browser-extensions/page2md/chrome` (ou `.output/chrome-mv3`).
-3. **Firefox** : ouvrir `about:debugging#/runtime/this-firefox`, cliquer sur *Charger un module complémentaire temporaire* et sélectionner `~/.local/share/browser-extensions/page2md/firefox/manifest.json` (ou installer le `.xpi` signé via `npm run sign:firefox`).
+Télécharger la dernière version depuis [GitHub Releases](../../releases/latest) :
+
+1. **Firefox (≥ 140)** : installer `page2md-<version>-firefox.xpi` directement dans Firefox (glisser-déposer dans `about:addons` ou clic sur l'asset).
+2. **Chrome / Chromium** : décompresser `page2md-<version>-chrome.zip`, ouvrir `chrome://extensions`, activer le *Mode développeur*, puis *Charger l’extension non empaquetée* sur le dossier extrait.
+
+## Releases automatisées
+
+Pousser un tag `v*` déclenche `.github/workflows/release.yml` (`npm run check`, signature Firefox AMO, archive Chrome MV3, publication GitHub Release) :
+
+```bash
+git tag v0.2.8
+git push origin main --tags
+```
+
+Nécessite les secrets GitHub Actions `AMO_JWT_ISSUER` et `AMO_JWT_SECRET`.

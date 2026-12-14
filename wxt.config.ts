@@ -2,6 +2,11 @@ import { defineConfig } from 'wxt';
 
 export default defineConfig({
   srcDir: 'src',
+  vite: () => ({
+    esbuild: {
+      charset: 'ascii',
+    },
+  }),
   manifest: ({ browser, manifestVersion }) => ({
     name: 'Page2MD',
     description:
