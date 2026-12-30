@@ -4,8 +4,8 @@ Extension navigateur (Chrome MV3 + Firefox MV2) 100 % offline qui copie la page 
 
 ## Stack & Structure
 
-- **Stack** : WXT `0.19.25`, TypeScript 5.7, `@mozilla/readability`, `turndown`, Vitest + jsdom (`tests/`).
-- **Cibles** : Chrome MV3 et Firefox MV2 (`gecko.id = page2md@pbeheyt.local`, `strict_min_version: 140.0`, `data_collection_permissions: ['none']`).
+- **Stack** : WXT, TypeScript, `@mozilla/readability`, `turndown`, Vitest + jsdom (`tests/`).
+- **Cibles** : Chrome MV3 et Firefox MV2 (`gecko.id = page2md@pbeheyt.local`, `data_collection_permissions: ['none']`).
 - **Locale** : UI (menus contextuels, toast) en **français**.
 
 ## Invariants
